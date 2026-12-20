@@ -1,0 +1,8 @@
+node_modules/
+work/
+dist/
+shots/
+*.log
+
+presentation/
+Kardenil.html
