@@ -21,6 +21,21 @@ try{
  assert.equal(await imgs.count(),48)
  assert.ok(await imgs.evaluateAll(nodes=>nodes.every(el=>el.naturalWidth>0)))
  assert.equal(await p.locator('#story time').textContent(),'12 October 2021')
+ const drinks=await p.locator('.item').evaluateAll(items=>Object.fromEntries(items.map(item=>[
+  item.querySelector('.name').textContent,item.closest('section').id
+ ])))
+ await p.click('.menuTools .finder')
+ for(let mood=0;mood<4;mood++)for(let taste=0;taste<4;taste++)for(let alcohol=0;alcohol<2;alcohol++){
+  for(const option of [mood,taste,alcohol])await p.locator('.choices button').nth(option).click()
+  const name=await p.textContent('#detailName')
+  assert.ok((alcohol?['group1','group2','group5','group6']:['group0','group3','group4']).includes(drinks[name]),name)
+  assert.ok((await p.textContent('.reason')).length>10)
+  await p.locator('dialog img').evaluate(el=>el.decode())
+  await p.click('.return')
+ }
+ await p.click('.close')
+ await p.locator('.reel img,.rooms img').evaluateAll(images=>Promise.all(images.map(img=>{img.loading='eager';return img.decode()})))
+ console.log('32 offline drink recommendations and nine editorial images OK')
  console.log('Offline scenes, 48 images and date OK')
 }finally{await browser.close()}
 

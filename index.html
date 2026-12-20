@@ -13,6 +13,7 @@
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 6 0 12 6 18 0 26 5 21 12Z"/></symbol>
 <symbol id="arrow" viewBox="0 0 34 16"><path d="M1 8h31M24 1l8 7-8 7"/></symbol>
 <symbol id="sprig" viewBox="0 0 65 30">
 <path d="M32 28Q25 15 4 11M32 28Q39 15 60 11M32 28V5M32 21Q22 14 32 1Q42 14 32 21Z"/>
@@ -25,7 +26,7 @@
 </div>
 <header>
 <a href="#home" class="brand"><img width="90" height="90" src="img/logo.webp" alt="Kardenil Bistro & Bar London"></a>
-<nav id="links"><a href="#home">Home</a><a href="#menu">Beverage Menu</a><a href="#story">Our Story</a><a href="#experience">The Experience</a></nav>
+<nav id="links"><a href="#menu">Beverage Menu</a><button class="finder">Find a Drink</button><a href="#signatures">Signatures</a><a href="#story">Our Story</a><a href="#inside">Inside Kardenil</a></nav>
 <div class="clock"><svg viewBox="0 0 24 24"><path d="M20 16a9 9 0 0 1-11-13 9.5 9.5 0 1 0 11 13Z"/><path d="M17 2v7m-3.5-3.5h7"/></svg>London <time></time></div>
 <button class="hamburger" aria-expanded="false" aria-label="Toggle navigation" aria-controls="links"><i></i><i></i></button>
 </header>
@@ -46,13 +47,32 @@
 <section id="menu">
 <div class="ornament"><svg><use href="#sprig"/></svg></div>
 <h2>Beverage <em>Menu</em></h2>
+<div class="menuTools"><button class="finder">Find your perfect drink <svg><use href="#arrow"/></svg></button>
+<button class="selection"><svg><use href="#heart"/></svg> My Selection <span>0</span></button></div>
 <div id="categoryStart"></div><div class="rail"><button class="picker" aria-expanded="false" aria-controls="tabs">Categories <span></span></button><div id="tabs"><!--tabs--></div><a class="up" href="#home" aria-label="Back to top"><svg><use href="#arrow"/></svg></a></div>
 <!--groups-->
 <p class="note">Please inform our team of any allergies or dietary requirements.<br>All prices are in GBP (£).</p>
 </section>
+<section id="signatures">
+<div class="sectionHead"><div><small>From the bar</small><h2>Signature <em>Collection</em></h2></div>
+<div class="controls"><button aria-label="Previous signature"><svg><use href="#arrow"/></svg></button><button aria-label="Next signature"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="reel"><!--specials--></div>
+</section>
 <section id="story" class="feature">
 <figure><img loading="lazy" src="img/feature1.webp" alt="A candlelit window overlooking London in autumn"></figure>
-<div><small>Our Story</small><h2>Three Names,<br><em>One Place.</em></h2><p>On <time datetime="2021-10-12">12 October 2021</time>, Kardelen Baytar, Defne Miraç Yıldırım and Nil Balaban opened the doors of Kardenil Bistro &amp; Bar in London.</p><p>Our name takes a little from each of us. Kar from Kardelen, De from Defne and Nil in full.</p><p>It all began with a walk through London in October. Rain on the pavement, copper leaves underfoot and the warm light of a bistro window just ahead.</p></div>
+<div><small>Our Story</small><h2>Three Names,<br><em>One Place.</em></h2><p>On <time datetime="2021-10-12">12 October 2021</time>, Kardelen Baytar, Defne Miraç Yıldırım and Nil Balaban opened the doors of Kardenil Bistro &amp; Bar in London.</p><p>It all began with a walk through London in October. Rain on the pavement, copper leaves underfoot and the warm light of a bistro window just ahead.</p></div>
+</section>
+<section id="founders" aria-label="How our founders gave Kardenil its name">
+<small>Behind the name</small>
+<div class="founderNames"><span>Kardelen Baytar</span><span>Defne Miraç Yıldırım</span><span>Nil Balaban</span></div>
+<div class="letters" aria-label="Kardenil"><span>KAR</span><span>DE</span><span>NIL</span></div>
+<img width="104" height="104" src="img/logo.webp" alt="Kardenil Bistro & Bar London">
+<p>Three Names, One Place.</p>
+</section>
+<section id="inside">
+<div class="sectionHead"><div><small>A London evening</small><h2>Inside <em>Kardenil</em></h2></div>
+<div class="controls"><button aria-label="Previous room"><svg><use href="#arrow"/></svg></button><button aria-label="Next room"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="tour"><button class="roomView" aria-label="Enlarge photograph"><span aria-hidden="true">⤢</span></button><div class="rooms"><!--rooms--></div></div>
 </section>
 <section id="experience" class="feature">
 <figure><img loading="lazy" src="img/feature2.webp" alt="Morning light falling across a porcelain coffee cup"></figure>

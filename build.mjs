@@ -1,5 +1,6 @@
 import sharp from 'sharp'
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import {menu} from './menu.mjs'
 fs.cpSync('site','dist',{recursive:true})
 fs.mkdirSync('dist/fonts',{recursive:true})
@@ -28,11 +29,28 @@ const groups=menu.map(({parent,title,items,sizes},i)=>`
  const {width,height}=dimensions.get(img)
  const cost=sizes?price.map((x,k)=>`<span class="measure"><span>${sizes[k]}</span><b>${money(x)}</b></span>`).join(''):'<b>'+[price].flat().map(money).join(' / ')+'</b>'
  const branded=i===3||i===4
- return `<button class="item" style="--i:${j%5}" aria-haspopup="dialog">
+ return `<div class="dish"><button data-id="${img}" class="item" style="--i:${j%5}" aria-haspopup="dialog">
  <span class="photo"><span class="frame ${branded?'bottle '+img:''}" style="--ratio:${width/height}"><img src="img/${img}.webp" alt="" loading="lazy" width="${width}" height="${height}"></span><span class="expand" aria-hidden="true">+</span></span>
- <span class="copy"><span class="name">${name}</span>${desc?`<span class="description">${desc}</span>`:''}</span><span class="cost">${cost}</span></button>`
+ <span class="copy"><span class="name">${name}</span>${desc?`<span class="description">${desc}</span>`:''}</span><span class="cost">${cost}</span></button>
+ <button class="save" data-save="${img}" aria-label="Save ${name}" aria-pressed="false"><svg><use href="#heart"/></svg></button></div>`
  }).join('')}</div></section>`).join('')
-fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('<!--tabs-->',nav).replace('<!--groups-->',groups))
+const specials=[
+ ['red','Tart pomegranate meets the soft, silky finish of egg white.'],
+ ['velvet','A dark espresso heart with a quiet note of vanilla and chocolate.'],
+ ['angel','Coconut softens the edges of blanco tequila. Cointreau brings a bright orange finish.'],
+ ['brownie','Whisky, espresso and a crumble of brownie. A final course in a glass.'],
+ ['blue','Blueberries and gin, lifted by lime and softened with milk.']
+].map(([key,line],i)=>{
+ const [name,price]=menu[0].items.find(row=>row[3]===key)
+ return `<button data-special="${key}" aria-haspopup="dialog"><img src="img/art${key}.webp" alt="" loading="lazy"><small>0${i+1} &nbsp; / &nbsp; ${money(price)}</small><span>${name.split(' – ')[0]}</span><p>${line}</p></button>`
+}).join('')
+const rooms=[
+ ['front','Arrival','A green awning above the rain-slick pavement'],
+ ['salon','The dining room','Tables for two beside velvet banquettes'],
+ ['bar','The bar','Brass shelves and a dark marble counter'],
+ ['fire','By the fire','Two armchairs by the library fireplace']
+].map(([key,name,alt],i)=>`<button aria-pressed="${i===0}"><img width="760" height="504" loading="lazy" src="img/art${key}.webp" alt="${alt}"><span><small>0${i+1}</small>${name}</span></button>`).join('')
+fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('<!--tabs-->',nav).replace('<!--groups-->',groups).replace('<!--specials-->',specials).replace('<!--rooms-->',rooms))
 console.log('Built', menu.flatMap(x=>x.items).length, 'items')
 
 // Portable copy for presentations without a connection or a running server.
@@ -51,3 +69,10 @@ const html=fs.readFileSync('dist/index.html','utf8')
  .replace(/img\/\w+\.webp|fonts\/\w+\.woff2/g,embed)
  .replace('</body>',()=>'<script>window.embeddedScenes='+JSON.stringify(scenes)+';\n'+fs.readFileSync('dist/app.js','utf8')+'</script></body>')
 fs.writeFileSync('Kardenil.html',html)
+
+// Refresh cached scripts and styles when a new release changes their contents.
+const page=fs.readFileSync('dist/index.html','utf8')
+fs.writeFileSync('dist/index.html',page.replace(/(style\.css|app\.js)"/g,(_,file)=>{
+ const version=createHash('sha256').update(fs.readFileSync('dist/'+file)).digest('hex').slice(0,12)
+ return file+'?v='+version+'"'
+}))
