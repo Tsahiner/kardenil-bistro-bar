@@ -350,3 +350,5 @@ home.addEventListener('pointermove',e=>{
  $('.scenes').style.translate=((e.clientX/innerWidth-.5)*9)+'px '+((e.clientY/innerHeight-.5)*6)+'px'
 })
 new IntersectionObserver(([entry])=>home.classList.toggle('rest',!entry.isIntersecting)).observe(home)
+if(location.protocol==='file:') for(const link of all('.filmLink')) if(link.href.endsWith('/')) link.href+='index.html'
+

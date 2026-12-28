@@ -50,7 +50,27 @@ const rooms=[
  ['bar','The bar','Brass shelves and a dark marble counter'],
  ['fire','By the fire','Two armchairs by the library fireplace']
 ].map(([key,name,alt],i)=>`<button aria-pressed="${i===0}"><img width="760" height="504" loading="lazy" src="img/art${key}.webp" alt="${alt}"><span><small>0${i+1}</small>${name}</span></button>`).join('')
-fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('<!--tabs-->',nav).replace('<!--groups-->',groups).replace('<!--specials-->',specials).replace('<!--rooms-->',rooms))
+const films=[
+ ['glassware','The Art of Glassware','glassware','03:16'],
+ ['beverage-tree','The Beverage Tree','tree','03:36']
+]
+const reels=films.map(([slug,title,cover,length],i)=>{
+ const [other,name]=films[1-i]
+ const label='Film 0'+(i+1)+' &nbsp; / &nbsp; '+length
+ fs.writeFileSync('dist/'+slug+'/index.html',`<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100805"><title>${title} — Kardenil Films</title>
+<link rel="icon" href="../img/logo.webp"><link rel="stylesheet" href="../film.css">
+</head><body><main>
+<div class="mast"><a href="../index.html#films">← All films</a><a href="../index.html"><img src="../img/logo.webp" width="68" height="68" alt="Kardenil home"></a><a href="../index.html#menu">Menu ↗</a></div>
+<video controls playsinline preload="none" poster="../img/${cover}.webp" src="film.mp4" aria-label="${title}"></video>
+<div class="credits"><div><small>${label}</small><h1>${title}</h1></div>
+<a href="../${other}/index.html"><small>Also showing</small>${name} →</a></div>
+</main></body></html>`)
+ return `<a href="${slug}/" class="filmLink"><span><img loading="lazy" width="1280" height="720" src="img/${cover}.webp" alt=""><i aria-hidden="true"></i></span><small>${label}</small>${title}</a>`
+}).join('')
+fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('<!--films-->',reels).replace('<!--tabs-->',nav).replace('<!--groups-->',groups).replace('<!--specials-->',specials).replace('<!--rooms-->',rooms))
 console.log('Built', menu.flatMap(x=>x.items).length, 'items')
 
 // Portable copy for presentations without a connection or a running server.
@@ -64,6 +84,7 @@ for(const id of [1,2])for(const size of ['scene','mid','mobile']){
  scenes[key]=embed('img/'+key+'.webp')
 }
 const html=fs.readFileSync('dist/index.html','utf8')
+ .replace(/href="(glassware|beverage-tree)\/"/g,'href="dist/$1/index.html"')
  .replace('<script defer src="app.js"></script>','')
  .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+fs.readFileSync('dist/style.css','utf8')+'</style>')
  .replace(/img\/\w+\.webp|fonts\/\w+\.woff2/g,embed)
@@ -76,3 +97,4 @@ fs.writeFileSync('dist/index.html',page.replace(/(style\.css|app\.js)"/g,(_,file
  const version=createHash('sha256').update(fs.readFileSync('dist/'+file)).digest('hex').slice(0,12)
  return file+'?v='+version+'"'
 }))
+

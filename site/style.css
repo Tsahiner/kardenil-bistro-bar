@@ -475,3 +475,19 @@ nav .finder:hover{color:var(--gold)}
 .facade:after{content:'';position:absolute;left:90.8%;top:30.4%;transform:translate(-50%,-50%);width:14.6%;aspect-ratio:1;background:center/contain no-repeat url(img/logo.webp);border-radius:50%;box-shadow:0 0 0 1px #c39657;pointer-events:none}
 .roomView.facade:after{animation:fadeSign .9s var(--ease)}
 @keyframes fadeSign{from{opacity:0}to{opacity:1}}
+#films{background:linear-gradient(130deg,#29140d,#100805);padding:clamp(48px,6vw,112px) var(--edge)}
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:36px 4vw}
+.filmLink{font:clamp(28px,3vw,60px)/1.1 var(--serif)}
+.filmLink small{display:block;margin:20px 0 8px}
+.filmLink span{position:relative;display:grid;place-items:center;overflow:hidden}
+.filmLink img{width:100%;height:auto}
+.filmLink i{position:absolute;width:clamp(52px,5vw,88px);aspect-ratio:1;border-radius:50%;background:#100805b5;border:1px solid var(--cream);display:grid;place-items:center}
+.filmLink i:before{content:'';margin-left:6%;border:10px solid transparent;border-right:0;border-left:16px solid var(--cream)}
+.filmLink:hover i,.filmLink:focus-visible i{background:#112b24}
+@media(prefers-reduced-motion:no-preference){
+ .filmLink img{transition:transform .8s var(--ease)}
+ .filmLink:hover img{transform:scale(1.04)}
+}
+@media(max-width:700px){.reels{grid-template-columns:1fr}#films em{display:inline}}
+@media(min-width:921px) and (max-width:1300px){#links{gap:14px;font-size:10px;letter-spacing:.1em}}
+
